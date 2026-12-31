@@ -1,10 +1,21 @@
+
 contacts = []
 
 
 def ajouter_contact():
-    nom = input("Donner le nom : ")
-    telephone = input("Donner le numero de telephone : ")
-    email = input("Donner l'adresse email : ")
+    nom = input("Nom du contact : ").strip()
+
+    if nom == "":
+        print("Erreur : le nom est obligatoire.")
+        return
+
+    telephone = input("Telephone : ").strip()
+
+    if telephone == "":
+        print("Erreur : le telephone est obligatoire.")
+        return
+
+    email = input("Email : ").strip()
 
     contact = {
         "nom": nom,
@@ -13,73 +24,44 @@ def ajouter_contact():
     }
 
     contacts.append(contact)
-
     print("Contact ajoute avec succes !")
 
 
 def afficher_contacts():
     if len(contacts) == 0:
         print("Aucun contact disponible.")
-    else:
-        print("\n===== LISTE DES CONTACTS =====")
+        return
 
-        for contact in contacts:
-            print("Nom :", contact["nom"])
-            print("Telephone :", contact["telephone"])
-            print("Email :", contact["email"])
-            print("--------------------------")
+    print("\n===== LISTE DES CONTACTS =====")
+
+    for contact in contacts:
+        print("----------------------------")
+        print("Nom :", contact["nom"])
+        print("Telephone :", contact["telephone"])
+        print("Email :", contact["email"])
+
+    print("----------------------------")
 
 
 def rechercher_contact():
-    nom_recherche = input("Donner le nom du contact a rechercher : ")
-
-    trouve = False
+    nom_recherche = input("Nom a rechercher : ").strip().lower()
 
     for contact in contacts:
-        if contact["nom"].lower() == nom_recherche.lower():
+        if contact["nom"].lower() == nom_recherche:
             print("Contact trouve :")
             print("Nom :", contact["nom"])
             print("Telephone :", contact["telephone"])
             print("Email :", contact["email"])
-            trouve = True
-
-    if trouve == False:
-        print("Contact introuvable.")
-
-
-def rechercher_contact():
-    nom_recherche = input("Donner le nom du contact a rechercher : ")
-    trouve = False
-
-    for contact in contacts:
-        if contact["nom"].lower() == nom_recherche.lower():
-            print("Contact trouve :")
-            print("Nom :", contact["nom"])
-            print("Telephone :", contact["telephone"])
-            print("Email :", contact["email"])
-            trouve = True
-
-    if trouve == False:
-        print("Contact introuvable.")
-
-
-def supprimer_contact():
-    nom_suppression = input("Donner le nom du contact a supprimer : ")
-
-    for contact in contacts:
-        if contact["nom"].lower() == nom_suppression.lower():
-            contacts.remove(contact)
-            print("Contact supprime avec succes !")
             return
 
     print("Contact introuvable.")
 
 
 def supprimer_contact():
-    nom_suppression = input("Donner le nom du contact a supprimer : ")
+    nom_supprimer = input("Nom du contact a supprimer : ").strip().lower()
 
     for contact in contacts:
-        if contact["nom"].lower() == nom_suppression.lower():
+        if contact["nom"].lower() == nom_supprimer:
             contacts.remove(contact)
             print("Contact supprime avec succes !")
             return
