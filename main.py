@@ -31,9 +31,7 @@ def afficher_contacts():
 
 
 def rechercher_contact():
-    nom_recherche = input("Donner le nom du contact a rechercher : ")
-
-    trouve = False
+    nom_recherche = input("Donner le nom du contact a rechercher : ").strip()
 
     for contact in contacts:
         if contact["nom"].lower() == nom_recherche.lower():
@@ -41,30 +39,13 @@ def rechercher_contact():
             print("Nom :", contact["nom"])
             print("Telephone :", contact["telephone"])
             print("Email :", contact["email"])
-            trouve = True
+            return
 
-    if trouve == False:
-        print("Contact introuvable.")
-
-
-def rechercher_contact():
-    nom_recherche = input("Donner le nom du contact a rechercher : ")
-    trouve = False
-
-    for contact in contacts:
-        if contact["nom"].lower() == nom_recherche.lower():
-            print("Contact trouve :")
-            print("Nom :", contact["nom"])
-            print("Telephone :", contact["telephone"])
-            print("Email :", contact["email"])
-            trouve = True
-
-    if trouve == False:
-        print("Contact introuvable.")
+    print("Contact introuvable.")
 
 
 def supprimer_contact():
-    nom_suppression = input("Donner le nom du contact a supprimer : ")
+    nom_suppression = input("Donner le nom du contact a supprimer : ").strip()
 
     for contact in contacts:
         if contact["nom"].lower() == nom_suppression.lower():
@@ -73,19 +54,6 @@ def supprimer_contact():
             return
 
     print("Contact introuvable.")
-
-
-def supprimer_contact():
-    nom_suppression = input("Donner le nom du contact a supprimer : ")
-
-    for contact in contacts:
-        if contact["nom"].lower() == nom_suppression.lower():
-            contacts.remove(contact)
-            print("Contact supprime avec succes !")
-            return
-
-    print("Contact introuvable.")
-
 
 def afficher_menu():
     print("\n===== CARNET DE CONTACTS =====")
