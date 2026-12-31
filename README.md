@@ -2,28 +2,34 @@
 
 ## Description
 
-Ce projet est une application Python permettant de gérer
-un carnet de contacts.
+Ce projet est une application Python qui permet de gérer un carnet de contacts.
 
-## Fonctionnalites
+## Fonctionnalités
 
 - Ajouter un contact.
 - Afficher tous les contacts.
 - Rechercher un contact par son nom.
 - Supprimer un contact.
 
-## Technologies utilisees
+## Technologies utilisées
 
 - Python
 - Git
 - GitHub
 
-## Execution
+## Exécution
 
 Pour lancer le programme, utiliser la commande :
 
-python main.py
+```bash
+py main.py
+```
 
-## Auteur
+## Membres du binôme
 
-Etudiant en premiere annee IT.
+- Arbi Ayari
+- Amin Toukebri
+
+## Collaboration avec Git et GitHub
+
+Le projet est réalisé en binôme avec Git et GitHub. Chaque membre travaille sur une branche dédiée et utilise des Pull Requests pour intégrer ses modifications dans la branche principale `main`.
